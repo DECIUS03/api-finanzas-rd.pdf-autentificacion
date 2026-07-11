@@ -1,3 +1,5 @@
+require('dotenv').config();
+const verificarApiKey = require('./middleware/auth');
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -9,11 +11,11 @@ let clientes = [
     { id: "2", nombre: "maria rodriguez", correo: "maria@correo.com", telefono: "8295555678" }
 ];
 
-app.get('/clientes', (req, res) => {
+app.get('/clientes', verificarApiKey, (req, res) => {
     res.json(clientes);
 });
 
-app.get('/clientes/:id', (req, res) => {
+app.get('/clientes/:id', verificarApiKey, (req, res) => {
     const idBuscado = req.params.id;
     const cliente = clientes.find(c => c.id === idBuscado);
 
@@ -23,7 +25,7 @@ app.get('/clientes/:id', (req, res) => {
     res.json(cliente);
 });
 
-app.post('/clientes', (req, res) => {
+app.post('/clientes', verificarApiKey, (req, res) => {
     const {nombre, correo, telefono } = req.body;
 
     if(!nombre || !correo || !telefono) {
